@@ -717,7 +717,7 @@ public class UserServiceTests
             .Returns(false);
 
         // Act / Assert
-        await Assert.ThrowsAsync<UnauthorizedAccessException>(
+        await Assert.ThrowsAsync<UnauthorizedException>(
             () => _service.UpdateAuthenticatedPasswordAsync(request));
 
         _passwordService.Verify(passwordService =>

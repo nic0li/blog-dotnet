@@ -19,6 +19,8 @@ public class Program
                     new JsonStringEnumConverter());
             });
 
+        builder.Services.AddErrorListResponse();
+
         builder.Services.AddOpenApi();
         builder.Services.AddOpenApiConfiguration();
 

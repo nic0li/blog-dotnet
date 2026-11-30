@@ -104,7 +104,7 @@ public class UserService(
 
         if (!passwordIsValid)
         {
-            throw new UnauthorizedAccessException("Invalid current password");
+            throw new UnauthorizedException("Invalid current password");
         }
 
         user.Password = _passwordService.Hash(request.NewPassword);

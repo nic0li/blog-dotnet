@@ -1,4 +1,5 @@
 ﻿using System.Security.Claims;
+using Blog.Exceptions;
 using Blog.Security.Interfaces;
 
 namespace Blog.Security;
@@ -21,7 +22,7 @@ public class CurrentUserService : ICurrentUserService
 
         if (userId is null)
         {
-            throw new UnauthorizedAccessException(
+            throw new UnauthorizedException(
                 "User not authenticated");
         }
 

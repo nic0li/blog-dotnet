@@ -1,5 +1,6 @@
 ﻿using Blog.DTOs.Authentication;
 using Blog.Entities;
+using Blog.Exceptions;
 using Blog.Repositories.Interfaces;
 using Blog.Security.Interfaces;
 using Blog.Services;
@@ -83,7 +84,7 @@ public class AuthenticationServiceTests
             .Returns(false);
 
         // Act / Assert
-        await Assert.ThrowsAsync<UnauthorizedAccessException>(
+        await Assert.ThrowsAsync<UnauthorizedException>(
             () => _service.AuthenticateAsync(request));
 
         _repository.Verify(repository =>
@@ -107,7 +108,7 @@ public class AuthenticationServiceTests
             .ReturnsAsync((User?)null);
 
         // Act / Assert
-        await Assert.ThrowsAsync<UnauthorizedAccessException>(
+        await Assert.ThrowsAsync<UnauthorizedException>(
             () => _service.AuthenticateAsync(request));
 
         _passwordService.Verify(passwordService =>
@@ -158,7 +159,7 @@ public class AuthenticationServiceTests
             .ReturnsAsync((User?)null);
 
         // Act / Assert
-        await Assert.ThrowsAsync<UnauthorizedAccessException>(
+        await Assert.ThrowsAsync<UnauthorizedException>(
             () => _service.GetAuthenticatedUserAsync());
 
         _currentUserService.Verify(currentUserService =>

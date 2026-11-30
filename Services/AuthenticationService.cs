@@ -1,5 +1,6 @@
 ﻿using Blog.DTOs.Authentication;
 using Blog.Entities;
+using Blog.Exceptions;
 using Blog.Mappers;
 using Blog.Repositories.Interfaces;
 using Blog.Security.Interfaces;
@@ -25,7 +26,7 @@ public class AuthenticationService(
 
         if (user is null || !_passwordService.Verify(request.Password, user.Password))
         {
-            throw new UnauthorizedAccessException("Invalid credentials");
+            throw new UnauthorizedException("Bad credentials");
         }
 
         var token = _jwtService.GenerateToken(user.Id);
@@ -40,7 +41,7 @@ public class AuthenticationService(
         var user = await _repository.GetByIdAsync(userId);
 
         return user is null
-            ? throw new UnauthorizedAccessException("User not authenticated")
+            ? throw new UnauthorizedException("User not authenticated")
             : user;
     }
 }
